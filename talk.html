@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --text-on-dark-inactive: #777777;
+            --border-color: #E0E0E0;
+            --bg-light-gray: #f5f5f5;
+            --color-whatsapp: #25D366; /* Warna brand WhatsApp */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER (STICKY TOP) */
+        .talk-header {
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .talk-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        /* 2. KONTEN (SCROLLABLE) */
+        .talk-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px;
+            background-color: var(--bg-main);
+        }
+        .talk-content::-webkit-scrollbar { display: none; }
+        .talk-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 24px;
+        }
+
+        .search-bar svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-tertiary);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        /* === BARU: KATEGORI GRID === */
+        .category-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .category-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .category-card .icon-bg {
+            background: var(--bg-light-gray);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            margin-bottom: 10px;
+        }
+        .category-card .icon-bg svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+        }
+        
+        .category-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        /* === BATAS KATEGORI GRID === */
+        
+
+        /* Bantuan Lanjutan (WhatsApp) */
+        .help-footer {
+            margin-top: 16px; /* Didekatkan ke atas */
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-light-gray);
+            border-radius: 12px;
+        }
+        
+        .help-footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--color-whatsapp);
+            color: var(--text-on-dark);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .whatsapp-button svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-on-dark);
+        }
+        
+        .help-footer p {
+            font-size: 12px; 
+            color: var(--text-tertiary); 
+            margin-top: 12px;
+        }
+
+        /* 3. BOTTOM NAVIGATION BAR (STICKY) */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around; 
+            background-color: var(--bg-nav);
+            padding: 12px 0 16px 0; 
+            border-top: 1px solid #333;
+            flex-shrink: 0; 
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            width: 60px; /* Lebar area klik */
+            transition: transform 0.15s ease;
+        }
+        
+        .nav-item:active { transform: scale(0.9); }
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-on-dark-inactive);
+            fill: none;
+            transition: stroke 0.2s ease, fill 0.2s ease;
+        }
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-on-dark-inactive);
+            transition: color 0.2s ease;
+        }
+        .nav-item.active svg { stroke: var(--text-on-dark); }
+        .nav-item.active svg.icon-home { fill: var(--text-on-dark); }
+        .nav-item.active svg.icon-booking { fill: var(--text-on-dark); }
+        
+        /* Ikon Talk to Us dibuat solid saat aktif */
+        .nav-item.active svg.icon-talk {
+            fill: var(--text-on-dark);
+        }
+        .nav-item.active span { color: var(--text-on-dark); }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="talk-header">
+            <h1>Pusat Bantuan</h1>
+        </header>
+
+        <main class="talk-content" id="talkContent">
+            
+            <div class="search-bar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Cari pertanyaan Anda...">
+            </div>
+
+            <div class="category-grid-container">
+                
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.5 6.75h-9a2.25 2.25 0 00-2.25 2.25v9a2.25 2.25 0 002.25 2.25h9A2.25 2.25 0 0018.75 18v-9A2.25 2.25 0 0016.5 6.75z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.5 3.75V6.75M7.5 3.75V6.75"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.25 10.5h13.5"></path></svg>
+                    </div>
+                    <h4>Pemesanan</h4>
+                </a>
+                
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"></path></svg>
+                    </div>
+                    <h4>Pembayaran</h4>
+                </a>
+
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6.002a1.5 1.5 0 01-1.5-1.632z"></path></svg>
+                    </div>
+                    <h4>Akun Saya</h4>
+                </a>
+
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </div>
+                    <h4>Pembatalan</h4>
+                </a>
+
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" /></svg>
+                    </div>
+                    <h4>Fasilitas Kost</h4>
+                </a>
+
+                <a href="faq.html" class="category-card">
+                    <div class="icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h4>Lainnya</h4>
+                </a>
+
+            </div>
+            
+            <div class="help-footer">
+                <h4>Masih butuh bantuan?</h4>
+                <a href="https://wa.me/6281234567890" target="_blank" class="whatsapp-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.06 21.94L7.3 20.58C8.75 21.38 10.37 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2M12.04 3.67C16.56 3.67 20.28 7.38 20.28 11.91C20.28 16.44 16.56 20.15 12.04 20.15C10.5 20.15 9.04 19.74 7.77 19L7.32 18.77L4.23 19.68L5.16 16.71L4.92 16.22C4.19 14.86 3.8 13.41 3.8 11.91C3.8 7.38 7.52 3.67 12.04 3.67M17.36 14.93C17.11 14.81 15.81 14.19 15.58 14.1C15.36 14.02 15.19 13.98 15.02 14.23C14.85 14.48 14.29 15.1 14.11 15.31C13.93 15.52 13.76 15.56 13.5 15.44C13.24 15.31 12.31 15 11.23 14.03C10.39 13.26 9.81 12.33 9.64 12.03C9.46 11.73 9.58 11.61 9.7 11.49C9.81 11.37 9.94 11.21 10.08 11.04C10.22 10.88 10.26 10.76 10.39 10.51C10.51 10.26 10.43 10.06 10.35 9.88C10.26 9.71 9.72 8.36 9.5 7.9C9.28 7.45 9.07 7.5 8.9 7.49C8.74 7.48 8.56 7.48 8.39 7.48C8.21 7.48 7.95 7.56 7.73 7.81C7.51 8.06 6.95 8.58 6.95 9.73C6.95 10.88 7.76 11.98 7.9 12.16C8.03 12.33 9.72 14.93 12.28 16.03C12.88 16.3 13.35 16.46 13.71 16.58C14.22 16.75 14.68 16.71 15.05 16.63C15.48 16.53 16.73 15.86 16.98 15.2C17.23 14.55 17.23 14.02 17.15 13.88C17.07 13.73 16.9 13.65 16.73 13.53L17.36 14.93Z"></path></svg>
+                    <span>Chat via WhatsApp</span>
+                </a>
+                <p>(Senin - Jumat, 09:00 - 17:00 WIB)</p>
+            </div>
+            
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg class="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+            
+            <a href="bookingsaya.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Booking</span>
+            </a>
+            <a href="talk.html" class="nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Talk to Us</span>
+            </a>
+            <a href="login.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+        
+    </div>
+
+    <script>
+        // Tidak ada JavaScript yang diperlukan untuk layout ini
+        // (Kecuali jika Anda ingin membuat search bar berfungsi)
+    </script>
+
+</body>
+</html>

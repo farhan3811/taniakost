@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE (SAMA SEPERTI INDEX) */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --text-on-dark-inactive: #777777;
+            --border-color: #E0E0E0;
+            --color-star: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* ... (Keyframe Animasi tidak diubah) ... */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        @keyframes slideOutDown { from { transform: translateY(0); } to { transform: translateY(100%); } }
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes modalFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* HEADER UNTUK HALAMAN LISTING */
+        .listing-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-main);
+            gap: 16px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2.5;
+        }
+        
+        .listing-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex-grow: 1; 
+        }
+        
+        .header-filter-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .header-filter-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+        }
+
+
+        /* KONTEN (SCROLLABLE) */
+        .listing-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px;
+            background-color: #f5f5f5; 
+        }
+        .listing-content::-webkit-scrollbar { display: none; }
+        .listing-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+        /* === BARU: Search Bar (Style dari index.html) === */
+        .search-section-list {
+            margin-bottom: 16px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-main); /* Latar putih */
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .search-bar svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-tertiary);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            width: 100%;
+        }
+        /* === AKHIR CSS Search Bar === */
+
+
+        /* KARTU KOST VERTIKAL */
+        .kost-card-vertical {
+            display: flex;
+            gap: 16px;
+            background: var(--bg-main);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 12px;
+            margin-bottom: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .kost-card-vertical:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-v-image {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+        .card-v-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .card-v-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kost-type {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .kost-name {
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+
+        /* --- CSS RATING DIHAPUS DARI SINI --- */
+        
+        .kost-price { 
+            font-size: 15px; 
+            font-weight: 500; 
+            margin-top: auto; 
+            padding-top: 8px;
+        }
+        .kost-price strong { font-weight: 700; }
+        .kost-price span { font-weight: 400; color: var(--text-secondary); }
+
+        .wishlist-icon-list {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            cursor: pointer;
+            z-index: 2;
+            padding: 4px;
+        }
+        .wishlist-icon-list svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--text-primary);
+            fill: none;
+            transition: fill 0.2s ease, stroke 0.2s ease;
+        }
+        .wishlist-icon-list.active svg { 
+            fill: var(--text-primary); 
+            stroke: var(--text-primary); 
+        }
+
+        /* ... (CSS untuk Bottom Nav & Filter Modal SAMA, tidak diubah) ... */
+        .bottom-nav { display: flex; justify-content: space-around; background-color: var(--bg-nav); padding: 12px 0 16px 0; border-top: 1px solid #333; flex-shrink: 0; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; width: 60px; transition: transform 0.15s ease; }
+        .nav-item:active { transform: scale(0.9); }
+        .nav-item svg { width: 24px; height: 24px; stroke: var(--text-on-dark-inactive); fill: none; transition: stroke 0.2s ease, fill 0.2s ease; }
+        .nav-item span { font-size: 10px; font-weight: 500; color: var(--text-on-dark-inactive); transition: color 0.2s ease; }
+        .nav-item.active svg { stroke: var(--text-on-dark); }
+        .nav-item.active svg.icon-home { fill: var(--text-on-dark); }
+        .nav-item.active span { color: var(--text-on-dark); }
+        .filter-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 900; display: none; align-items: flex-end; }
+        .filter-modal.show { display: flex; }
+        .modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); animation: modalFadeIn 0.3s ease-out forwards; }
+        .filter-modal.closing .modal-overlay { animation: modalFadeOut 0.3s ease-in forwards; }
+        .modal-content { position: relative; z-index: 901; width: 100%; background: var(--bg-main); border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 20px; animation: slideInUp 0.3s ease-out forwards; }
+        .filter-modal.closing .modal-content { animation: slideOutDown 0.3s ease-in forwards; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { font-size: 18px; font-weight: 600; }
+        .close-button { font-size: 24px; font-weight: 600; color: var(--text-tertiary); cursor: pointer; border: none; background: none; }
+        .filter-group { margin-bottom: 20px; }
+        .filter-group h4 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+        .filter-option { display: flex; align-items: center; margin-bottom: 10px; }
+        .filter-option input { margin-right: 10px; }
+        .filter-group label[for="date-from"], .filter-group label[for="date-to"] { font-size: 14px; font-weight: 500; color: var(--text-secondary); display: block; margin-top: 10px; }
+        .date-input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 16px; margin-top: 5px; font-family: 'Inter', sans-serif; }
+        .apply-button { width: 100%; padding: 14px; background: var(--text-primary); color: var(--text-on-dark); border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="listing-header">
+            <a href="index.html" class="back-button"> 
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            </a>
+            <h1>Rekomendasi</h1>
+            <button class="header-filter-button" id="openFilterButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+        </header>
+
+        <main class="listing-content">
+
+            <section class="search-section-list">
+                <div class="search-bar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Cari di 'Rekomendasi'...">
+                </div>
+            </section>
+            
+
+            <a href="detailkost.html" style="text-decoration: none; color: inherit;">
+                <div class="kost-card-vertical">
+                    <div class="wishlist-icon-list active">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <div class="card-v-image">
+                        <img src="https://www.propertinews.id/content.images/content/1/4779/750/0/500" alt="Foto Kost 1">
+                    </div>
+                    <div class="card-v-info">
+                        <span class="kost-type">KOST PUTRI • KEBAYORAN</span>
+                        <h3 class="kost-name">Tania Residence Fatmawati</h3>
+                        <div class="kost-price">
+                            <strong>Rp 2.500.000</strong> <span>/ bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="detailkost.html" style="text-decoration: none; color: inherit;">
+                <div class="kost-card-vertical">
+                    <div class="wishlist-icon-list">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <div class="card-v-image">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&q=80&w=200&auto=format&fit=crop" alt="Foto Kost 2">
+                    </div>
+                    <div class="card-v-info">
+                        <span class="kost-type">KOST CAMPUR • KEMANG</span>
+                        <h3 class="kost-name">Urban Living Kemang</h3>
+                        <div class="kost-price">
+                            <strong>Rp 3.100.000</strong> <span>/ bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="detailkost.html" style="text-decoration: none; color: inherit;">
+                <div class="kost-card-vertical">
+                    <div class="wishlist-icon-list">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <div class="card-v-image">
+                        <img src="https://images.unsplash.com/photo-1574873215043-44119461cb3b?ixlib=rb-4.0.3&q=80&w=200&auto=format&fit=crop" alt="Foto Kost 3">
+                    </div>
+                    <div class="card-v-info">
+                        <span class="kost-type">KOST PUTRI • DEPOK</span>
+                        <h3 class="kost-name">Griya Asri UI</h3>
+                        <div class="kost-price">
+                            <strong>Rp 1.850.000</strong> <span>/ bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="detailkost.html" style="text-decoration: none; color: inherit;">
+                <div class="kost-card-vertical">
+                    <div class="wishlist-icon-list">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <div class="card-v-image">
+                        <img src="https://www.propertinews.id/content.images/content/1/4779/750/0/500" alt="Foto Kost 4">
+                    </div>
+                    <div class="card-v-info">
+                        <span class="kost-type">KOST PUTRA • TEBET</span>
+                        <h3 class="kost-name">Tebet Cozy Haven</h3>
+                        <div class="kost-price">
+                            <strong>Rp 2.200.000</strong> <span>/ bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="detailkost.html" style="text-decoration: none; color: inherit;">
+                <div class="kost-card-vertical">
+                    <div class="wishlist-icon-list">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <div class="card-v-image">
+                        <img src="https://www.propertinews.id/content.images/content/1/4779/750/0/500" alt="Foto Kost 5">
+                    </div>
+                    <div class="card-v-info">
+                        <span class="kost-type">KOST PUTRI • BINTARO</span>
+                        <h3 class="kost-name">Bintaro White House</h3>
+                        <div class="kost-price">
+                            <strong>Rp 2.700.000</strong> <span>/ bulan</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <svg class="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+            
+            <a href="bookingsaya.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Booking</span>
+            </a>
+            <a href="talk.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Talk to Us</span>
+            </a>
+            <a href="login.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+        
+        <div class="filter-modal" id="filterModal">
+            <div class="modal-overlay" id="modalOverlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Filter</h3>
+                    <button class="close-button" id="closeFilterButton">&times;</button>
+                </div>
+                <div class="filter-group">
+                    <h4>Fasilitas Populer</h4>
+                    <label class="filter-option"><input type="checkbox"> WiFi</label>
+                    <label class="filter-option"><input type="checkbox"> AC</label>
+                    <label class="filter-option"><input type="checkbox"> Kamar Mandi Dalam</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Tanggal Booking</h4>
+                    <label for="date-from">Dari Tanggal:</label>
+                    <input type="date" id="date-from" class="date-input">
+                    <label for="date-to">Sampai Tanggal:</label>
+                    <input type="date" id="date-to" class="date-input">
+                </div>
+                <button class="apply-button" id="applyFilterButton">Terapkan Filter</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- LOGIKA FILTER MODAL ---
+            const filterModal = document.getElementById('filterModal');
+            const openFilterButton = document.getElementById('openFilterButton'); 
+            const closeFilterButton = document.getElementById('closeFilterButton');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const applyFilterButton = document.getElementById('applyFilterButton');
+            
+            function openModal() {
+                filterModal.classList.remove('closing');
+                filterModal.classList.add('show');
+            }
+            
+            function closeModal() {
+                filterModal.classList.add('closing');
+                setTimeout(() => {
+                    filterModal.classList.remove('show');
+                }, 300); // Durasi animasi
+            }
+            
+            openFilterButton.addEventListener('click', openModal);
+            closeFilterButton.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', closeModal); 
+            applyFilterButton.addEventListener('click', closeModal); 
+            
+            
+            // --- LOGIKA WISHLIST (UNTUK KARTU LIST) ---
+            const wishlistIcons = document.querySelectorAll(".wishlist-icon-list");
+            wishlistIcons.forEach(icon => {
+                icon.addEventListener("click", (e) => {
+                    e.preventDefault(); 
+                    e.stopPropagation(); 
+                    icon.classList.toggle("active");
+                });
+            });
+
+            // --- LOGIKA BOTTOM NAV ---
+            const navItems = document.querySelectorAll(".nav-item");
+            navItems.forEach(item => {
+                item.addEventListener("click", (e) => {
+                    if (!item.classList.contains("back-button")) {
+                        navItems.forEach(i => i.classList.remove("active"));
+                        item.classList.add("active");
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Saya - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --text-on-dark-inactive: #777777;
+            --border-color: #E0E0E0;
+            --bg-light-gray: #f5f5f5;
+            --color-red: #ef4444;
+            --color-green: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER (STICKY TOP) */
+        .booking-header {
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .booking-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+        }
+        
+        /* 2. TAB NAVIGASI (STICKY) */
+        .tab-navigation {
+            display: flex;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0; /* Pastikan tidak mengecil */
+        }
+        
+        .tab-button {
+            flex-grow: 1;
+            padding: 14px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        
+        .tab-button.active {
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom-color: var(--text-primary);
+        }
+
+        /* 3. KONTEN (SCROLLABLE) */
+        .booking-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 16px;
+            background-color: var(--bg-light-gray); /* Latar abu-abu lembut */
+        }
+        .booking-content::-webkit-scrollbar { display: none; }
+        .booking-content { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Panel untuk Tab */
+        .tab-panel {
+            display: none; /* Sembunyi by default */
+        }
+        .tab-panel.active {
+            display: block; /* Tampil jika aktif */
+        }
+        
+        /* KARTU BOOKING */
+        .booking-card {
+            background: var(--bg-main);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .booking-card-body {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+        }
+        
+        .booking-card-body img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .booking-card-info {
+            flex-grow: 1;
+        }
+        
+        .booking-card-info .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        /* Variasi Badge Status */
+        .status-waiting { background-color: #fee2e2; color: var(--color-red); }
+        .status-active { background-color: #dcfce7; color: var(--color-green); }
+        .status-done { background-color: #f3f4f6; color: var(--text-secondary); }
+
+        .booking-card-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .booking-card-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .booking-card-actions {
+            border-top: 1px solid var(--border-color);
+            padding: 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none; /* Untuk <a> */
+            display: inline-block; /* Untuk <a> */
+        }
+        
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--text-on-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--bg-light-gray);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+
+        /* 4. BOTTOM NAVIGATION BAR (STICKY) */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around; 
+            background-color: var(--bg-nav);
+            padding: 12px 0 16px 0; 
+            border-top: 1px solid #333;
+            flex-shrink: 0; 
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            width: 60px; /* Lebar area klik */
+            transition: transform 0.15s ease;
+        }
+        
+        .nav-item:active { transform: scale(0.9); }
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-on-dark-inactive);
+            fill: none;
+            transition: stroke 0.2s ease, fill 0.2s ease;
+        }
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-on-dark-inactive);
+            transition: color 0.2s ease;
+        }
+        .nav-item.active svg { stroke: var(--text-on-dark); }
+        
+        /* Ini adalah CSS dari file index.html Anda untuk ikon */
+        .nav-item.active svg.icon-home { 
+            fill: var(--text-on-dark); 
+        }
+        .nav-item.active svg.icon-booking {
+            fill: var(--text-on-dark);
+        }
+        .nav-item.active span { 
+            color: var(--text-on-dark); 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="booking-header">
+            <h1>Booking Saya</h1>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-target="#panel-aktif">Pesanan Aktif</button>
+            <button class="tab-button" data-target="#panel-riwayat">Riwayat Pesanan</button>
+        </nav>
+
+        <main class="booking-content" id="bookingContent">
+            
+            <div class="tab-panel active" id="panel-aktif">
+                
+                <div class="booking-card">
+                    <div class="booking-card-body">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&q=80&w=200&auto=format&fit=crop" alt="Foto Kost">
+                        <div class="booking-card-info">
+                            <span class="status-badge status-waiting">Menunggu Pembayaran</span>
+                            <h3>Urban Living Kemang</h3>
+                            <p>Check-in: 10 Nov 2025</p>
+                            <p>Durasi: 1 Bulan</p>
+                        </div>
+                    </div>
+                    <div class="booking-card-actions">
+                        <a href="payment.html" class="btn btn-primary">Bayar Sekarang</a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-card-body">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBUoLHEEvD3ISZqAx8nfcyEIvljPLWleBJWA&s" alt="Foto Kost">
+                        <div class="booking-card-info">
+                            <span class="status-badge status-active">Aktif</span>
+                            <h3>Tania Residence Fatmawati</h3>
+                            <p>Check-in: 01 Nov 2025</p>
+                            <p>Check-out: 01 Des 2025</p>
+                        </div>
+                    </div>
+                    <div class="booking-card-actions">
+                    <a href="rincian.html" class="btn btn-secondary">Lihat Rincian</a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="tab-panel" id="panel-riwayat">
+                
+                <div class="booking-card">
+                    <div class="booking-card-body">
+                        <img src="https://images.unsplash.com/photo-1574873215043-44119461cb3b?ixlib=rb-4.0.3&q=80&w=200&auto=format&fit=crop" alt="Foto Kost">
+                        <div class="booking-card-info">
+                            <span class="status-badge status-done">Selesai</span>
+                            <h3>Griya Asri UI</h3>
+                            <p>Selesai: 01 Okt 2025</p>
+                        </div>
+                    </div>
+                    <div class="booking-card-actions">
+                        <a href="detailkost.html" class="btn btn-primary">Booking Lagi</a>
+                    </div>
+                </div>
+                
+                <div class="booking-card">
+                    <div class="booking-card-body">
+                        <img src="https://tamanarcadia.com/wp-content/uploads/2023/08/aksesibilitas.jpg" alt="Foto Kost">
+                        <div class="booking-card-info">
+                            <span class="status-badge status-done">Dibatalkan</span>
+                            <h3>Kost Mawar</h3>
+                            <p>Dibatalkan: 28 Okt 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg class="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+            
+            <a href="bookingsaya.html" class="nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Booking</span>
+            </a>
+            <a href="talk.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Talk to Us</span>
+            </a>
+            <a href="login.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+        
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- LOGIKA TAB ---
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetPanelId = this.dataset.target; // Misal: "#panel-aktif"
+                    
+                    // 1. Hapus 'active' dari semua tombol
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // 2. Tambah 'active' ke tombol yang diklik
+                    this.classList.add('active');
+                    
+                    // 3. Hapus 'active' dari semua panel
+                    tabPanels.forEach(panel => panel.classList.remove('active'));
+                    // 4. Tampilkan panel yang dituju
+                    document.querySelector(targetPanelId).classList.add('active');
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>

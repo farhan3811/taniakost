@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rincian Booking - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --border-color: #E0E0E0;
+            --bg-light-gray: #f5f5f5;
+            --color-green: #22c55e;
+            --color-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER (STICKY TOP) */
+        .rincian-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 16px;
+        }
+        
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2.5;
+        }
+        
+        .rincian-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* 2. KONTEN (SCROLLABLE) */
+        .rincian-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 16px;
+            background-color: var(--bg-light-gray); /* Latar abu-abu lembut */
+        }
+        .rincian-content::-webkit-scrollbar { display: none; }
+        .rincian-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Grup Info */
+        .rincian-group {
+            background: var(--bg-main);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .rincian-group h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+        
+        /* Kartu Ringkasan Kost */
+        .kost-summary-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .kost-summary-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .kost-summary-info {
+            flex-grow: 1;
+        }
+        
+        .kost-summary-info span {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        
+        .kost-summary-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Styling untuk baris detail */
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .detail-item .label {
+            color: var(--text-secondary);
+        }
+        
+        .detail-item .value {
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+        }
+        
+        /* Badge Status */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .status-active { background-color: #dcfce7; color: var(--color-green); }
+        .status-lunas { background-color: #dbeafe; color: var(--color-blue); }
+        
+        /* Tombol Aksi */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--text-on-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--bg-light-gray);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        
+        /* 3. BOTTOM NAVIGATION BAR (DIHAPUS) */
+        
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="rincian-header">
+            <a href="bookingsaya.html" class="back-button"> 
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            </a>
+            <h1>Rincian Booking</h1>
+        </header>
+
+        <main class="rincian-content" id="rincianContent">
+            
+            <div class="rincian-group">
+                <div class="kost-summary-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8_2zxhnwQchlExOJMBASLeOe32pdKpf43nw&s" alt="Foto Kost">
+                    <div class="kost-summary-info">
+                        <span>KOST PUTRI • KEBAYORAN</span>
+                        <h4>Tania Residence Fatmawati</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rincian-group">
+                <h3>Detail Sewa</h3>
+                <div class="detail-item">
+                    <span class="label">Status</span>
+                    <span class="value">
+                        <span class="status-badge status-active">Aktif</span>
+                    </span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Tanggal Check-in</span>
+                    <span class="value">01 November 2025</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Tanggal Check-out</span>
+                    <span class="value">01 Desember 2025</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Durasi Sewa</span>
+                    <span class="value">1 Bulan</span>
+                </div>
+            </div>
+            
+            <div class="rincian-group">
+                <h3>Data Penghuni</h3>
+                <div class="detail-item">
+                    <span class="label">Nama Lengkap</span>
+                    <span class="value">Budi Santoso</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Nomor WhatsApp</span>
+                    <span class="value">08123456789</span>
+                </div>
+            </div>
+            
+            <div class="rincian-group">
+                <h3>Rincian Pembayaran</h3>
+                <div class="detail-item">
+                    <span class="label">Metode Pembayaran</span>
+                    <span class="value">BCA Virtual Account</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Status Pembayaran</span>
+                    <span class="value">
+                        <span class="status-badge status-lunas">Lunas</span>
+                    </span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Total Pembayaran</span>
+                    <span class="value">Rp 2.800.000</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-primary">Perpanjang Sewa</button>
+                <button type="button" class="btn btn-secondary">Hubungi Pemilik</button>
+            </div>
+            
+        </main>
+
+        </div>
+
+    <script>
+        // Tidak ada JavaScript yang diperlukan untuk halaman statis ini
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap'); /* Font untuk Logo */
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --text-on-dark-inactive: #777777;
+            --border-color: #E0E0E0;
+            --whatsapp-green: #25D366; /* Warna hijau WhatsApp */
+            --whatsapp-green-dark: #1DA851; /* Warna hijau lebih gelap untuk active state */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER */
+        .login-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            flex-shrink: 0; 
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 16px;
+        }
+        
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2.5;
+        }
+        
+        .login-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+
+        /* 2. KONTEN */
+        .login-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            text-align: center;
+        }
+        
+        .login-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        
+        .login-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .login-buttons {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .social-login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .social-login-btn:active {
+            transform: scale(0.98);
+            background-color: #f5f5f5;
+        }
+
+        .social-login-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Style khusus untuk tombol WhatsApp */
+        .social-login-btn.whatsapp {
+            background-color: var(--whatsapp-green); /* Latar belakang hijau WhatsApp */
+            color: var(--text-on-dark); /* Teks putih */
+            border-color: var(--whatsapp-green); /* Border juga hijau */
+        }
+        .social-login-btn.whatsapp:active {
+            background-color: var(--whatsapp-green-dark); /* Hijau lebih gelap saat ditekan */
+            border-color: var(--whatsapp-green-dark);
+        }
+        /* Mengubah warna fill SVG di dalam tombol WhatsApp menjadi putih */
+        .social-login-btn.whatsapp svg {
+            fill: var(--text-on-dark); 
+        }
+
+        .login-separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-tertiary);
+            margin: 20px 0; 
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .login-separator::before,
+        .login-separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .login-separator span {
+            padding: 0 16px; 
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .login-terms {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            max-width: 300px;
+            line-height: 1.5;
+        }
+        .login-terms a {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-decoration: underline;
+        }
+
+
+        /* 3. BOTTOM NAVIGATION BAR */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around; 
+            background-color: var(--bg-nav);
+            padding: 12px 0 16px 0; 
+            border-top: 1px solid #333;
+            flex-shrink: 0; 
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; width: 60px; transition: transform 0.15s ease; }
+        .nav-item:active { transform: scale(0.9); }
+        .nav-item svg { width: 24px; height: 24px; stroke: var(--text-on-dark-inactive); fill: none; transition: stroke 0.2s ease, fill 0.2s ease; }
+        .nav-item span { font-size: 10px; font-weight: 500; color: var(--text-on-dark-inactive); transition: color 0.2s ease; }
+        .nav-item.active svg { stroke: var(--text-on-dark); }
+        .nav-item.active svg.icon-home { fill: var(--text-on-dark); }
+        .nav-item.active span { color: var(--text-on-dark); }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+
+
+        <main class="login-content">
+            
+            <h1 class="login-logo">Tania Kost</h1>
+            <p class="login-subtitle">Simpan wishlist dan percepat proses booking Anda berikutnya.</p>
+
+            <div class="login-buttons">
+                
+                <button class="social-login-btn google">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21.9999 12.2215C21.9999 11.396 21.925 10.5904 21.7828 9.81818H12.2173V14.3722H17.7533C17.512 15.6358 16.8208 16.7371 15.8288 17.4815V20.2974H19.049C20.8922 18.6656 21.9999 16.136 21.9999 12.2215Z" fill="#4285F4"/>
+                        <path d="M12.2172 22C14.7328 22 16.8647 21.1837 18.5262 19.7824L15.3051 17.4813C14.475 18.0494 13.4357 18.3776 12.2172 18.3776C9.78401 18.3776 7.7491 16.8517 6.9424 14.722L3.60156 17.1136V17.2026C5.25001 20.2253 8.48283 22 12.2172 22Z" fill="#34A853"/>
+                        <path d="M6.94243 14.722C6.6718 13.9876 6.51705 13.1976 6.51705 12.3871C6.51705 11.5765 6.6718 10.7865 6.94243 10.0521V7.55005L3.60156 5.06006C2.75901 6.65784 2.21716 8.47743 2.21716 10.3871C2.21716 12.2967 2.75901 14.1163 3.60156 15.7141L6.94243 14.722Z" fill="#FBBC05"/>
+                        <path d="M12.2172 6.39655C13.5165 6.39655 14.8158 6.87273 15.8242 7.82728L18.601 5.06006C16.8517 3.42824 14.7198 2.5 12.2172 2.5C8.48283 2.5 5.25001 4.27468 3.60156 7.2974L6.9424 10.0521C7.7491 7.92239 9.78401 6.39655 12.2172 6.39655Z" fill="#EA4335"/>
+                    </svg>
+                    <span>Lanjutkan dengan Google</span>
+                </button>
+                
+                <div class="login-separator">
+                    <span>atau</span>
+                </div>
+                
+                <button class="social-login-btn whatsapp">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.06 21.94L7.3 20.58C8.75 21.38 10.37 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2M12.04 3.67C16.56 3.67 20.28 7.38 20.28 11.91C20.28 16.44 16.56 20.15 12.04 20.15C10.5 20.15 9.04 19.74 7.77 19L7.32 18.77L4.23 19.68L5.16 16.71L4.92 16.22C4.19 14.86 3.8 13.41 3.8 11.91C3.8 7.38 7.52 3.67 12.04 3.67M17.36 14.93C17.11 14.81 15.81 14.19 15.58 14.1C15.36 14.02 15.19 13.98 15.02 14.23C14.85 14.48 14.29 15.1 14.11 15.31C13.93 15.52 13.76 15.56 13.5 15.44C13.24 15.31 12.31 15 11.23 14.03C10.39 13.26 9.81 12.33 9.64 12.03C9.46 11.73 9.58 11.61 9.7 11.49C9.81 11.37 9.94 11.21 10.08 11.04C10.22 10.88 10.26 10.76 10.39 10.51C10.51 10.26 10.43 10.06 10.35 9.88C10.26 9.71 9.72 8.36 9.5 7.9C9.28 7.45 9.07 7.5 8.9 7.49C8.74 7.48 8.56 7.48 8.39 7.48C8.21 7.48 7.95 7.56 7.73 7.81C7.51 8.06 6.95 8.58 6.95 9.73C6.95 10.88 7.76 11.98 7.9 12.16C8.03 12.33 9.72 14.93 12.28 16.03C12.88 16.3 13.35 16.46 13.71 16.58C14.22 16.75 14.68 16.71 15.05 16.63C15.48 16.53 16.73 15.86 16.98 15.2C17.23 14.55 17.23 14.02 17.15 13.88C17.07 13.73 16.9 13.65 16.73 13.53L17.36 14.93Z"></path></svg>
+                    <span>Lanjutkan dengan WhatsApp</span>
+                </button>
+            </div>
+            <p class="login-terms">
+                Dengan melanjutkan, Anda menyetujui <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a> kami.
+            </p>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg class="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+            
+            <a href="bookingsaya.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>Booking</span>
+            </a>
+            <a href="talk.html" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Talk to Us</span>
+            </a>
+            <a href="login.html" class="nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+        
+    </div>
+
+</body>
+</html>

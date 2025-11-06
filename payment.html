@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruksi Pembayaran - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-nav: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --text-on-dark: #FFFFFF;
+            --border-color: #E0E0E0;
+            --bg-light-gray: #f5f5f5;
+            --color-red: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER (STICKY TOP) */
+        .payment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .payment-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            /* Pusatkan judul jika tidak ada tombol kembali */
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 2. KONTEN (SCROLLABLE) */
+        .payment-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px;
+            background-color: var(--bg-light-gray); /* Latar abu-abu lembut */
+        }
+        .payment-content::-webkit-scrollbar { display: none; }
+        .payment-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Grup Info */
+        .payment-group {
+            background: var(--bg-main);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .payment-group h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        /* Styling Timer */
+        #countdownTimer {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-red);
+            margin-bottom: 8px;
+        }
+        
+        #expiryTime {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* Styling Info Bank & VA */
+        .payment-method-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .payment-method-info img {
+            height: 24px;
+            width: auto;
+        }
+        .payment-method-info h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .va-number {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        
+        .total-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .copy-button {
+            background: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .copy-button:active {
+            background-color: var(--border-color);
+        }
+
+        /* Styling Instruksi (Accordion) */
+        .instruction-group {
+            background: var(--bg-main);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden; /* Penting untuk accordion */
+        }
+        
+        .instruction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .instruction-header:last-child {
+            border-bottom: none;
+        }
+        
+        .instruction-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .instruction-header svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-tertiary);
+            transition: transform 0.3s ease;
+        }
+        .instruction-header.active svg {
+            transform: rotate(180deg);
+        }
+        
+        .instruction-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 16px;
+            background: var(--bg-main);
+        }
+        .instruction-content.show {
+            max-height: 500px; /* Tinggi maks saat terbuka */
+            padding: 16px;
+        }
+        
+        .instruction-content ol {
+            padding-left: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .instruction-content li {
+            margin-bottom: 8px;
+        }
+        
+
+        /* 3. FOOTER (STICKY) */
+        .payment-footer {
+            background-color: var(--bg-main);
+            padding: 16px 20px 20px 20px; 
+            border-top: 1px solid var(--border-color);
+            flex-shrink: 0; 
+            z-index: 50;
+        }
+        
+        .payment-button {
+            background: var(--text-primary);
+            color: var(--text-on-dark);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="payment-header">
+            <h1>Instruksi Pembayaran</h1>
+            </header>
+
+        <main class="payment-content" id="paymentContent">
+            
+            <div class="payment-group">
+                <h3>Selesaikan pembayaran dalam</h3>
+                <div id="countdownTimer">23:59:59</div>
+                <div id="expiryTime">Batas Waktu: 6 Nov 2025, 19:30:00</div>
+            </div>
+
+            <div class="payment-group">
+                <div class="payment-method-info">
+                    <img src="https://logo.clearbit.com/bca.co.id" alt="BCA">
+                    <h4>BCA Virtual Account</h4>
+                </div>
+                
+                <h3>Nomor Virtual Account</h3>
+                <h2 class="va-number" id="vaNumber">1234 5678 9012</h2>
+                <button class="copy-button" id="copyVaBtn">Salin Nomor</button>
+            </div>
+            
+            <div class="payment-group">
+                <h3>Total Pembayaran</h3>
+                <h2 class="total-amount" id="totalAmount">Rp 2.800.000</h2>
+                <button class="copy-button" id="copyAmountBtn">Salin Jumlah</button>
+            </div>
+
+            <div class="instruction-group">
+                <div class="instruction-header">
+                    <h4>Melalui ATM BCA</h4>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="instruction-content">
+                    <ol>
+                        <li>Masukkan Kartu ATM BCA & PIN</li>
+                        <li>Pilih menu "Transaksi Lainnya" > "Transfer" > "Ke Rek BCA Virtual Account"</li>
+                        <li>Masukkan Nomor Virtual Account: <strong>1234 5678 9012</strong></li>
+                        <li>Masukkan jumlah tagihan: <strong>Rp 2.800.000</strong></li>
+                        <li>Ikuti instruksi untuk menyelesaikan transaksi</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="instruction-group">
+                <div class="instruction-header">
+                    <h4>Melalui m-BCA (BCA Mobile)</h4>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="instruction-content">
+                    <ol>
+                        <li>Login ke aplikasi BCA Mobile</li>
+                        <li>Pilih "m-Transfer" > "BCA Virtual Account"</li>
+                        <li>Masukkan Nomor Virtual Account: <strong>1234 5678 9012</strong></li>
+                        <li>Klik "Send"</li>
+                        <li>Periksa rincian tagihan, pastikan jumlahnya <strong>Rp 2.800.000</strong></li>
+                        <li>Masukkan PIN m-BCA Anda dan klik "OK"</li>
+                    </ol>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="payment-footer">
+            <button class="payment-button">Saya Sudah Bayar</button>
+        </footer>
+        
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- LOGIKA COUNTDOWN TIMER ---
+            const timerElement = document.getElementById('countdownTimer');
+            const expiryTimeElement = document.getElementById('expiryTime');
+
+            // Set waktu berakhir (contoh: 24 jam dari sekarang)
+            const expiry = new Date().getTime() + (24 * 60 * 60 * 1000);
+            
+            // Update teks batas waktu
+            expiryTimeElement.textContent = `Batas Waktu: ${new Date(expiry).toLocaleString('id-ID', {
+                day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            })}`;
+
+            const timerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = expiry - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = "WAKTU HABIS";
+                    timerElement.style.color = "gray";
+                } else {
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    // Tambahkan 0 di depan jika angka < 10
+                    timerElement.textContent = 
+                        (hours < 10 ? "0" + hours : hours) + ":" + 
+                        (minutes < 10 ? "0" + minutes : minutes) + ":" + 
+                        (seconds < 10 ? "0" + seconds : seconds);
+                }
+            }, 1000);
+
+
+            // --- LOGIKA TOMBOL SALIN (COPY) ---
+            const copyVaBtn = document.getElementById('copyVaBtn');
+            const copyAmountBtn = document.getElementById('copyAmountBtn');
+            const vaNumber = document.getElementById('vaNumber').textContent;
+            // Ambil angka saja dari total
+            const totalAmount = "2800000"; 
+
+            copyVaBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(vaNumber.replace(/\s/g, '')) // Hapus spasi
+                    .then(() => {
+                        copyVaBtn.textContent = "Tersalin!";
+                        setTimeout(() => { copyVaBtn.textContent = "Salin Nomor"; }, 2000);
+                    });
+            });
+
+            copyAmountBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(totalAmount)
+                    .then(() => {
+                        copyAmountBtn.textContent = "Tersalin!";
+                        setTimeout(() => { copyAmountBtn.textContent = "Salin Jumlah"; }, 2000);
+                    });
+            });
+
+
+            // --- LOGIKA ACCORDION INSTRUKSI ---
+            const instructionHeaders = document.querySelectorAll('.instruction-header');
+            instructionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+
+                    // Tutup semua dulu
+                    instructionHeaders.forEach(h => {
+                        h.classList.remove('active');
+                        h.nextElementSibling.style.maxHeight = null;
+                        h.nextElementSibling.classList.remove('show');
+                    });
+
+                    // Buka yang di-klik
+                    if (!isActive) {
+                        this.classList.add('active');
+                        content.classList.add('show');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+            
+            // Buka accordion pertama secara default
+            if (instructionHeaders.length > 0) {
+                instructionHeaders[0].click();
+            }
+
+        });
+    </script>
+
+</body>
+</html>

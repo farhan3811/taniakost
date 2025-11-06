@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Pemesanan - Tania Kost</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+    
+    <style>
+        /* CSS RESET & VARIABLE */
+        :root {
+            --bg-main: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #AAAAAA;
+            --border-color: #E0E0E0;
+            --bg-light-gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0; 
+            color: var(--text-primary);
+        }
+        
+        /* CONTAINER APLIKASI */
+        .app-shell {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh; 
+            margin: 0 auto; 
+            background-color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* 1. HEADER (STICKY TOP) */
+        .faq-page-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            flex-shrink: 0; 
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-main);
+            z-index: 10;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 16px;
+        }
+        
+        .back-button svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 2.5;
+        }
+        
+        .faq-page-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* 2. KONTEN (SCROLLABLE) */
+        .faq-content {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px;
+        }
+        .faq-content::-webkit-scrollbar { display: none; }
+        .faq-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* === PERUBAHAN: Styling untuk Accordion === */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            cursor: pointer;
+        }
+        
+        .faq-question-header p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex-grow: 1;
+            padding-right: 10px; /* Jarak dari ikon */
+        }
+        
+        .faq-question-header .chevron-icon {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-tertiary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        /* State Aktif/Terbuka */
+        .faq-item.active .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .faq-item.active .faq-question-header p {
+            color: var(--text-primary); /* Bisa diganti warna saat aktif */
+        }
+        
+        .faq-answer {
+            max-height: 0; /* Mulai tertutup */
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px; /* Tinggi maks saat terbuka */
+            padding-bottom: 16px; /* Padding saat terbuka */
+            transition: max-height 0.3s ease-in, padding 0.3s ease-in;
+        }
+        /* === BATAS PERUBAHAN === */
+
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appContainer">
+        
+        <header class="faq-page-header">
+            <a href="talk.html" class="back-button"> 
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            </a>
+            <h1>Pemesanan</h1>
+        </header>
+
+        <main class="faq-content" id="faqContent">
+            
+            <div class="faq-item">
+                <div class="faq-question-header">
+                    <p>Bagaimana cara booking kost?</p>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer">
+                    Anda bisa memilih kost, menentukan tanggal masuk dan durasi sewa, lalu klik tombol "Booking Sekarang" di halaman detail kost.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question-header">
+                    <p>Apakah saya bisa membatalkan pesanan?</p>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer">
+                    Kebijakan pembatalan tergantung pada masing-masing properti. Silakan cek syarat dan ketentuan sebelum memesan.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question-header">
+                    <p>Kapan saya harus membayar booking?</p>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer">
+                    Setelah Anda menekan "Bayar Sekarang", Anda memiliki waktu 24 jam untuk menyelesaikan pembayaran sebelum pesanan Anda otomatis dibatalkan.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question-header">
+                    <p>Apakah booking saya bisa di-refund?</p>
+                    <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer">
+                    Uang yang sudah dibayarkan tidak dapat dikembalikan (non-refundable). Pastikan Anda sudah yakin sebelum melakukan pembayaran.
+                </div>
+            </div>
+
+        </main>
+
+        </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // --- LOGIKA FAQ ACCORDION ---
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const header = item.querySelector('.faq-question-header');
+                
+                header.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = item.classList.contains('active');
+
+                    // 1. Tutup semua item lain (jika Anda mau)
+                    faqItems.forEach(i => {
+                        if (i !== item) { // Hanya tutup yang lain
+                            i.classList.remove('active');
+                            i.querySelector('.faq-answer').style.maxHeight = null;
+                        }
+                    });
+
+                    // 2. Buka/tutup item yang diklik
+                    if (isActive) {
+                        item.classList.remove('active');
+                        answer.style.maxHeight = null;
+                    } else {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Buka pertanyaan pertama secara default (opsional)
+            if (faqItems.length > 0) {
+                 // Hapus baris ini jika ingin semua tertutup
+                // faqItems[0].querySelector('.faq-question-header').click();
+            }
+
+        });
+    </script>
+
+</body>
+</html>
